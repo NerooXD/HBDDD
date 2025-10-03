@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday 🎂</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Patrick Hand', cursive;
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Kado */
+    .gift-container {
+      text-align: center;
+      cursor: pointer;
+      z-index: 5;
+    }
+    .gift-box {
+      font-size: 100px;
+      transition: transform 0.5s ease;
+    }
+    .gift-box:hover {
+      transform: scale(1.1);
+    }
+
+    /* Loader */
+    .cssload-main {
+      display: none;
+      text-align: center;
+      color: #fff;
+      font-size: 20px;
+      z-index: 5;
+    }
+    .cake {
+      font-size: 80px;
+      animation: bounce 1s infinite alternate;
+    }
+    @keyframes bounce {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.2); }
+    }
+    .loading-text {
+      animation: blink 1.2s infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0.5; }
+    }
+
+    /* Tampilan kedua */
+    .second-view {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #0b1120;
+      color: #f9d5e5;
+      overflow: hidden;
+      z-index: 10;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      flex-direction: column;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+    .second-view.show {
+      opacity: 1;
+    }
+    .container {
+      max-width: 28rem;
+      background: rgba(255 255 255 / 0.05);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      box-shadow:
+        0 0 10px rgba(249, 161, 193, 0.6),
+        inset 0 0 20px rgba(249, 161, 193, 0.3);
+      backdrop-filter: blur(12px);
+      text-align: center;
+      z-index: 20;
+      position: relative;
+    }
+    .cake-img {
+      border-radius: 1rem;
+      box-shadow: 0 0 15px rgba(249, 161, 193, 0.8);
+      max-width: 100%;
+      height: auto;
+      filter: drop-shadow(0 0 6px #f9a1c1);
+      margin-bottom: 1.5rem;
+    }
+    .handwriting {
+      line-height: 1.5;
+      font-weight: 600;
+      color: #f9d5e5;
+      text-shadow: 0 0 8px #f9a1c1, 0 0 15px #f9a1c1;
+      font-size: 1.125rem;
+    }
+
+    /* Animasi teks "I LOVE YOU ❤️" */
+    .love-text {
+      margin-top: 1.5rem;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #ff6fa5;
+      text-shadow: 0 0 10px #ff99cc, 0 0 20px #ff4da6, 0 0 30px #ff1a8c;
+      animation: glow 1.5s infinite alternate;
+    }
+    @keyframes glow {
+      from { opacity: 0.6; text-shadow: 0 0 5px #ff99cc, 0 0 10px #ff4da6; }
+      to   { opacity: 1; text-shadow: 0 0 15px #ff99cc, 0 0 25px #ff1a8c; }
+    }
+
+    /* Layer khusus emoji/confetti/balloons (di atas background & konten) */
+    .emoji-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30; /* pastikan selalu di atas */
+    }
+
+    /* Confetti emoji jatuh */
+    .confetti {
+      position: absolute;
+      top: -50px;
+      font-size: 2rem;
+      animation: fall linear forwards;
+      user-select: none;
+      pointer-events: none;
+      transform-origin: center;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Balon melayang */
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      font-size: 3rem;
+      animation: rise linear forwards;
+      user-select: none;
+      pointer-events: none;
+    }
+    @keyframes rise {
+      to {
+        transform: translateY(-120vh);
+        opacity: 0;
+      }
+    }
+
+    /* Simple responsiveness: make gift smaller on small screens */
+    @media (max-width: 420px) {
+      .gift-box { font-size: 72px; }
+      .cake { font-size: 56px; }
+      .love-text { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Kado awal -->
+  <div class="gift-container" id="giftBox">
+    <div class="gift-box">🎁</div>
+    <p>Klik untuk membuka kado!</p>
+  </div>
+
+  <!-- Loader -->
+  <div class="cssload-main" id="loader">
+    <div class="cake">🎂</div>
+    <p class="loading-text">Opening your gift...</p>
+  </div>
+
+  <!-- Tampilan kedua -->
+  <div class="second-view" id="secondView">
+    <div class="container">
+      <img
+        src="https://storage.googleapis.com/a1aa/image/82282267-d044-482d-67e6-b8fa1aabc0a5.jpg"
+        alt="Hand-drawn style birthday cake"
+        class="cake-img"
+      />
+      <div class="handwriting">
+        HAPPY BIRTHDAY PRETTY GIRL 💖<br>
+        You are the most special girl in the world,<br>
+        and I hope you are always healthy.
+      </div>
+      <!-- Teks I LOVE YOU ❤️ -->
+      <div class="love-text">I LOVE YOU ❤️</div>
+    </div>
+  </div>
+
+  <!-- Layer untuk semua emoji/konfeti/balloon agar pasti terlihat -->
+  <div class="emoji-container" id="emojiContainer"></div>
+
+  <!-- Musik ulang tahun -->
+  <audio id="bg-music" src="https://www.bensound.com/bensound-music/bensound-birthday.mp3" loop></audio>
+
+  <script>
+    const giftBox = document.getElementById("giftBox");
+    const loader = document.getElementById("loader");
+    const secondView = document.getElementById("secondView");
+    const bgMusic = document.getElementById("bg-music");
+    const emojiContainer = document.getElementById("emojiContainer");
+
+    // Pastikan saat pertama kali buka, tampilan awal benar
+    window.addEventListener("load", () => {
+      secondView.style.display = "none";
+      loader.style.display = "none";
+      giftBox.style.display = "block";
+    });
+
+    // Klik kado
+    giftBox.addEventListener("click", () => {
+      giftBox.style.display = "none";
+      loader.style.display = "block";
+      // play music (may require user gesture; click qualifies)
+      bgMusic.play().catch(()=>{ /* ignore autoplay errors */ });
+
+      setTimeout(() => {
+        loader.style.display = "none";
+        secondView.style.display = "flex";
+        requestAnimationFrame(() => {
+          secondView.classList.add("show");
+          startEmojiDecorations(); // mulai semua dekorasi
+        });
+      }, 3000);
+    });
+
+    // Semua emoji yang dipakai
+    const EMOJIS = ["🎉","🎂","🎈","🎁","💖","✨","🐶","🐱","🍰","🍭","🎊","🐾"];
+
+    // Start semua dekorasi (dipanggil sekali saat tampilan kedua muncul)
+    function startEmojiDecorations() {
+      startConfettiBurst();   // awal banyak confetti
+      startConfettiLoop();    // terus menerus
+      startBalloonsLoop();    // balon terbang berkala
+      startEmojiRainLoop();   // emoji dekorasi jatuh
+    }
+
+    // Confetti awal (banyak sekaligus)
+    function startConfettiBurst() {
+      for (let i = 0; i < 40; i++) {
+        createConfetti();
+      }
+    }
+
+    // Confetti berkala (lebih ringan)
+    let confettiInterval = null;
+    function startConfettiLoop() {
+      if (confettiInterval) return;
+      confettiInterval = setInterval(() => {
+        createConfetti();
+      }, 400);
+    }
+
+    function createConfetti() {
+      const conf = document.createElement("div");
+      conf.className = "confetti";
+      conf.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+      conf.style.left = Math.random() * 100 + "vw";
+      conf.style.fontSize = (16 + Math.random() * 28) + "px";
+      conf.style.animationDuration = (2.5 + Math.random() * 4) + "s";
+      conf.style.transform = `rotate(${Math.random()*360}deg)`;
+      emojiContainer.appendChild(conf);
+      conf.addEventListener("animationend", () => conf.remove());
+    }
+
+    // Balon berkala
+    let balloonInterval = null;
+    function startBalloonsLoop() {
+      if (balloonInterval) return;
+      balloonInterval = setInterval(() => {
+        createBalloon();
+      }, 900);
+    }
+
+    function createBalloon() {
+      const b = document.createElement("div");
+      b.className = "balloon";
+      // variasi warna/ukuran lewat font size atau emoji tipe
+      const balons = ["🎈","🎈","🎈","🎈"];
+      b.textContent = balons[Math.floor(Math.random() * balons.length)];
+      b.style.left = (5 + Math.random() * 90) + "vw";
+      b.style.fontSize = (26 + Math.random() * 36) + "px";
+      b.style.animationDuration = (6 + Math.random() * 7) + "s";
+      // sedikit horizontal drift via transform animation start
+      b.style.transform = `translateX(${(Math.random()-0.5)*10}vw)`;
+      emojiContainer.appendChild(b);
+      b.addEventListener("animationend", () => b.remove());
+    }
+
+    // Emoji dekorasi yang "hujan" (lebih lambat & aesthetic)
+    let emojiRainInterval = null;
+    function startEmojiRainLoop() {
+      if (emojiRainInterval) return;
+      emojiRainInterval = setInterval(() => {
+        createEmojiDrop();
+      }, 450);
+    }
+
+    function createEmojiDrop() {
+      const e = document.createElement("div");
+      e.className = "confetti"; // reuse fall animation
+      e.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+      e.style.left = Math.random() * 100 + "vw";
+      e.style.fontSize = (18 + Math.random() * 22) + "px";
+      e.style.animationDuration = (3 + Math.random() * 4) + "s";
+      emojiContainer.appendChild(e);
+      e.addEventListener("animationend", () => e.remove());
+    }
+
+    // (Opsional) Clean up intervals if you ever want to stop later:
+    // function stopDecorations() { clearInterval(confettiInterval); clearInterval(balloonInterval); clearInterval(emojiRainInterval); }
+
+  </script>
+</body>
+</html>
